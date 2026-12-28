@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --background: #0d1117;
+  --surface: #161b22;
+  --primary: #58a6ff;
+}
+
+html,
+body {
+  background: var(--background);
+  color: #e6edf3;
+}
+
+::selection {
+  background: rgba(88, 166, 255, 0.3);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #30363d transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-3xl px-5 py-8 sm:px-8 sm:py-10;
+  }
+
+  .card {
+    @apply rounded-xl border border-border bg-surface;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-text;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-text
+           placeholder:text-muted/70 outline-none transition
+           focus:border-primary/70 focus:ring-2 focus:ring-primary/20;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium
+           transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-[#0B1220] hover:bg-[#79b8ff] active:bg-[#4d95e6];
+  }
+
+  .btn-ghost {
+    @apply btn border border-border bg-surface text-text hover:border-muted/60 hover:bg-raised;
+  }
+
+  .btn-quiet {
+    @apply btn text-muted hover:bg-raised hover:text-text;
+  }
+
+  .btn-danger {
+    @apply btn border border-danger/40 bg-danger/10 text-danger hover:bg-danger/20;
+  }
+
+  .notice-error {
+    @apply rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger;
+  }
+
+  .notice-warning {
+    @apply rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-sm text-warning;
+  }
+}
+
+/* Shiki paints its own background, the surrounding card should own it. */
+.shiki,
+.shiki span {
+  background: transparent !important;
+}
+
+.code-body pre {
+  margin: 0;
+  padding: 12px 14px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  tab-size: 2;
+  font-variant-ligatures: none;
+}
+
+.prose-answer > :first-child {
+  margin-top: 0;
+}
+
+.prose-answer > :last-child {
+  margin-bottom: 0;
+}
+
+.prose-answer p {
+  @apply my-2.5 leading-relaxed;
+}
+
+.prose-answer ul,
+.prose-answer ol {
+  @apply my-2.5 space-y-1.5 pl-5 leading-relaxed;
+}
+
+.prose-answer ul {
+  @apply list-disc;
+}
+
+.prose-answer ol {
+  @apply list-decimal;
+}
+
+.prose-answer li::marker {
+  @apply text-muted;
+}
+
+.prose-answer h3 {
+  @apply mb-1.5 mt-5 text-sm font-semibold;
+}
+
+.prose-answer code:not(pre code) {
+  @apply rounded bg-raised px-1 py-0.5 font-mono text-[0.86em] text-[#a5d6ff];
+}
+
+.prose-answer strong {
+  @apply font-semibold;
+}
+
+.prose-answer a {
+  @apply text-primary underline-offset-2 hover:underline;
+}
+
+.prose-answer table {
+  @apply w-full border-collapse text-left text-[13px];
+}
+
+.prose-answer th,
+.prose-answer td {
+  @apply border-b border-border px-3 py-2 align-top;
+}
+
+.prose-answer th {
+  @apply font-medium text-muted;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
